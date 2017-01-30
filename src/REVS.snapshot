@@ -1,3 +1,6 @@
+# prevent running it again by mistake
+sleep 1000000
+
 fiat/revs sendtoaddress RA6np5j21b72s9grR8nXS3Efuq7mXzzPFU 0.00000001 
 fiat/revs sendtoaddress RTLPVDFde1mt7ss6uyb1E6jBxxZxpPuBg1 0.00000002 
 fiat/revs sendtoaddress RRyYw81E6b6r39akpoBrJwqYg923Hs2PoT 0.00000003 
