@@ -21,11 +21,9 @@
 
 #define EVAL_FAUCET 0xe4
 
-extern const char *FaucetCCaddr;
-extern char FaucetCChexstr[67];
+bool FaucetValidate(struct CCcontract_info *cp,Eval* eval,const CTransaction &tx);
 
 // CCcustom
-bool IsFaucetInput(CScript const& scriptSig);
 std::string FaucetFund(uint64_t txfee,uint64_t funds);
 std::string FaucetGet(uint64_t txfee);
 
