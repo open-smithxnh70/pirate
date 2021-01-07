@@ -205,7 +205,7 @@ bool AsyncRPCOperation_saplingconsolidation::main_impl() {
                 break;
             }
 
-            pwalletMain->CommitConsolidationTx(tx);
+            pwalletMain->CommitAutomatedTx(tx);
             LogPrint("zrpcunsafe", "%s: Committed consolidation transaction with txid=%s\n", getId(), tx.GetHash().ToString());
             amountConsolidated += amountToSend - fConsolidationTxFee;
             consolidationTxIds.push_back(tx.GetHash().ToString());
