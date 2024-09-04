@@ -1,6 +1,6 @@
 # we are using separate workflow because CI producing test binaries with CPPFLAGS=-DTESTMODE
 
-name: Pirate cli build - Ubuntu 20.04
+name: Pirate build - Ubuntu 20.04
 
 
 on:
@@ -8,6 +8,7 @@ on:
     branches:
     - master
     - beta
+    - dev
 
 
 jobs:
@@ -35,14 +36,23 @@ jobs:
         run: |
           sudo apt-get update  # prevents repo404 errors on apt-remove below
           sudo apt-get upgrade -y
-          sudo apt-get install mingw-w64 build-essential pkg-config libc6-dev m4 g++-multilib autoconf libtool libncurses-dev unzip git python zlib1g-dev wget bsdmainutils automake libboost-all-dev libssl-dev libprotobuf-dev protobuf-compiler libqrencode-dev libdb++-dev ntp ntpdate nano software-properties-common curl libevent-dev libcurl4-gnutls-dev cmake clang libsodium-dev -y
+          sudo apt-get install -y build-essential pkg-config m4 g++-multilib autoconf libtool libncurses-dev unzip git python3 python3-zmq zlib1g-dev wget libcurl4-gnutls-dev bsdmainutils curl libsodium-dev bison
       - name: Build (Linux)
         if: runner.os == 'Linux'
         run: |
-          ./zcutil/build.sh -j$(nproc)
+          ./zcutil/build-qt-linux.sh -j$(nproc)
+          strip src/pirated
+          strip src/pirate-cli
+          strip pirate-qt-linux
           zip --junk-paths pirate-linux src/pirated src/pirate-cli
+          zip --junk-paths pirate-qt-linux pirate-qt-linux
       - name: Upload pirate-linux.zip as artifact
         uses: actions/upload-artifact@v1
         with:
           name: pirate-linux
           path: ./pirate-linux.zip
+      - name: Upload pirate-qt-linux.zip as artifact
+        uses: actions/upload-artifact@v1
+        with:
+          name: pirate-qt-linux
+          path: ./pirate-qt-linux.zip
